@@ -552,6 +552,7 @@ class Upload(Base):
     filename = Column(String(256), nullable = False)
     dhash = Column(String(256), nullable = False, index=True)
     size = Column(BigInteger, nullable=False)
+    author_id = Column(BigInteger, ForeignKey('freak_user.id', name="upload_author_id", ondelete='cascade'), nullable=False)
     post_id = Column(BigInteger, ForeignKey('freak_post.id', name='upload_post_id'), nullable=True)
     created_at = Column(DateTime, server_default=func.current_timestamp())
     
