@@ -3,6 +3,7 @@
 ## 0.6.0
 
 - Added uploads. For each upload, a visual hash is stored for moderation purposes.
+- Age is now shown on profiles.
 - Fixed strings in guild name availability endpoint
 
 ## 0.4.3

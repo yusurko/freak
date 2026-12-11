@@ -53,6 +53,9 @@
 	  {% if user.biography %}
 	  <li>{{ icon('info') }} {{ user.biography }}</li>
 	  {% endif %}
+    {% if current_user.is_authenticated %}
+	  <li>{{ icon('cake') }} {{ user.age() }} years old</li>
+	  {% endif %}
 	  {% if current_user.is_authenticated and current_user.age() >= 18 and user.age() < 18 %}
 	  <li class="error">{{ icon('spoiler') }} MINOR</li>
 	  {% endif %}
