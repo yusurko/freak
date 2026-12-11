@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- Changed strings in terms, privacy and guidelines.
+
 ## 0.4.2
 
 - Fix requirements

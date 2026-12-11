@@ -11,7 +11,7 @@
     * Unix-like OS (Docker container, Linux or MacOS are all good).
     * **Python** >=3.10. Recommended to use a virtualenv (unless in Docker lol).
     * **PostgreSQL** at least 16.
-    * **Redis**/Valkey (as of 0.4.0 unused in codebase -_-).
+    * **Redis**/Valkey (as of 0.4.3 unused in codebase -_-).
     * **Docker** and **Docker Compose**.
     * A server machine with a public IP address and shell access (mandatory for production, optional for development/staging).
         * First time? I recommend a VPS. The cheapest one starts at €5/month, half a Spotify subscription.
@@ -31,6 +31,7 @@
     * `PRIVATE_ASSETS` (you must provide the icon stylesheets here. Useful for custom CSS / scripts as well)
     * `APP_IS_BEHIND_PROXY` (mandatory if behind reverse proxy or NAT)
     * `IMPRESSUM` (if you host or serve your site in Germany[^2]. Lines are separated by double colons `::`)
+* Remember to double check your terms of service; what I (yusurko) want is different from what you may want.
 * Adjust `docker-compose.yml` to your liking.
 * Run `docker compose build`.
 * Create a systemd unit file looking like this:
@@ -71,7 +72,7 @@ I felt like it.
 
 It's on the roadmap. However, it probably won't be fully functional if not after at least twenty feature releases. Therefore, wait patiently.
 
-Freak is currently implementing the [SIS](https://yusur.moe/protocols/sis.html).
+Freak is currently implementing the [SIS](https://yusur.moe/protocols/sis.html). \[DEAD LINK\]
 
 ### What is your legal contact / Impressum?
 

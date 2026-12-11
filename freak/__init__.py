@@ -23,7 +23,7 @@ from suou.configparse import ConfigOptions, ConfigValue
 from .colors import color_themes, theme_classes
 from .utils import twocolon_list
 
-__version__ = '0.4.2'
+__version__ = '0.4.3'
 
 APP_BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
@@ -35,7 +35,7 @@ class AppConfig(ConfigOptions):
     database_url = ConfigValue(required=True)
     app_name = ConfigValue()
     domain_name = ConfigValue()
-    private_assets = ConfigValue(cast=ssv_list)
+    private_assets = ConfigValue(cast=ssv_list, default = ())
     jquery_url = ConfigValue(default='https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js')
     app_is_behind_proxy = ConfigValue(cast=bool, default=False)
     impressum = ConfigValue(cast=twocolon_list, default='')
