@@ -21,7 +21,7 @@ def main():
 
     engine = create_engine(os.getenv('DATABASE_URL'))
     if args.upgrade:
-        ret_code = subprocess.Popen(['alembic', 'upgrade', 'head']).wait()
+        ret_code = subprocess.Popen(['venv/bin/alembic', 'upgrade', 'head']).wait()
         if ret_code != 0:
             print(f'Schema upgrade failed (code: {ret_code})')
             exit(ret_code)

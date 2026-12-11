@@ -5,6 +5,7 @@
 - Added uploads. For each upload, a visual hash is stored for moderation purposes.
 - Age is now shown on profiles.
 - Fixed strings in guild name availability endpoint
+- Added a job scheduler. May come out handy later.
 
 ## 0.4.3
 

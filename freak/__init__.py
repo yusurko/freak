@@ -23,7 +23,7 @@ from suou.configparse import ConfigOptions, ConfigValue
 from .colors import color_themes, theme_classes
 from .utils import twocolon_list
 
-__version__ = '0.6.0.a3'
+__version__ = '0.6.0.a4'
 
 APP_BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
@@ -49,6 +49,7 @@ app.config['SQLALCHEMY_DATABASE_URI'] = app_config.database_url
 app.config['JSONIFY_PRETTYPRINT_REGULAR'] = False
 
 from .models import db, User, Post
+from .jobs import apscheduler
 
 # proxy fix
 if app_config.app_is_behind_proxy:
