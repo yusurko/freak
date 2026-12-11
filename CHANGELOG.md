@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Added uploads. For each upload, a visual hash is stored for moderation purposes.
+- Fixed strings in guild name availability endpoint
+
 ## 0.4.3
 
 - Changed strings in terms, privacy and guidelines.

@@ -23,7 +23,7 @@ from suou.configparse import ConfigOptions, ConfigValue
 from .colors import color_themes, theme_classes
 from .utils import twocolon_list
 
-__version__ = '0.4.3'
+__version__ = '0.6.0.a1'
 
 APP_BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
@@ -101,7 +101,7 @@ def _inject_variables():
 @login_manager.user_loader
 def _inject_user(userid):
     try:
-        u = db.session.execute(select(User).where(User.id == userid)).scalar()
+        u = db.session.execute(select(User).where(User.id == int(userid))).scalar()
         if u is None or u.is_disabled:
             return None
         return u

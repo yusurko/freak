@@ -8,12 +8,15 @@
 	for(var i=0;i<usernameInputs.length;i++)(function(usernameInput){
       let lastValue = '';
 	  const endpoint = usernameInput.getAttribute('data-endpoint');
-      let usernameInputMessage = document.createElement('small');
+	  const usernameInputType = usernameInput.getAttribute('data-username-input-type') ?? 'user';
+	  const usernameWord = usernameInputType === 'guild'? 'guild name': 'username';
+	  const usernameSymbol = usernameInputType === 'guild'? '+': '@';
+	  let usernameInputMessage = document.createElement('small');
       usernameInput.oninput = function(event){
 		let value = usernameInput.value;
 		if (value != lastValue){
           if(!/^[a-z0-9_ ]*$/i.test(value)){
-			usernameInputMessage.innerHTML = 'Usernames can only contain letters, numbers, and underscores.';
+			usernameInputMessage.innerHTML = `${usernameWord.slice(0,1).toUpperCase() + usernameWord.slice(1)} can only contain letters, numbers, and underscores.`;
 			usernameInputMessage.className = 'username-input-message error';
 			event.preventDefault();
 			return;
@@ -23,21 +26,21 @@
           }
           usernameInput.value = lastValue = value.toLowerCase();
           if(!value){
-			usernameInputMessage.innerHTML = 'You cannot have an empty username.';
+			usernameInputMessage.innerHTML = `You cannot have an empty ${usernameWord}.`;
 			usernameInputMessage.className = 'username-input-message error';
 			return;
           }
 		  if (value.length >= 100) {
-			usernameInputMessage.innerHTML = 'Your username must be shorter.';
+			usernameInputMessage.innerHTML = `Your ${usernameWord} must be shorter.`;
 			usernameInputMessage.className = 'username-input-message error';
 			return;
 		  }
           if(/^[01]/.test(value)) {
-			usernameInputMessage.innerHTML = 'Your username cannot start with 0 or 1.';
+			usernameInputMessage.innerHTML = `Your ${usernameWord} cannot start with 0 or 1.`;
 			usernameInputMessage.className = 'username-input-message error';
 			return;
 		  }
-          usernameInputMessage.innerHTML = 'Checking username...';
+          usernameInputMessage.innerHTML = `Checking ${usernameWord}...`;
           usernameInputMessage.className = 'username-input-message checking faint';
           requestUsernameAvailability(value, endpoint).then((resp) => {
 			if (['ok', void 0].indexOf(resp.status) < 0){
@@ -46,15 +49,15 @@
               return;
 			}
 			if (resp.is_valid === false) {
-			  usernameInputMessage.innerHTML = "You can't use this username.";
+			  usernameInputMessage.innerHTML = `You can't use this ${usernameWord}.`;
               usernameInputMessage.className = 'username-input-message error';
               return;
 			} else if (resp.is_available){
-              usernameInputMessage.innerHTML = `The username @${value} is available!`;
+              usernameInputMessage.innerHTML = `The ${usernameWord} ${usernameSymbol}${value} is available!`;
               usernameInputMessage.className = 'username-input-message success';
               return;
 			} else {
-              usernameInputMessage.innerHTML = "Sorry, someone else has this username already :(";
+              usernameInputMessage.innerHTML = `Sorry, someone else has this ${usernameWord} already :(`;
               usernameInputMessage.className = 'username-input-message error';
               return;
 			}

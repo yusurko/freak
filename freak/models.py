@@ -70,14 +70,16 @@ ILLEGAL_USERNAMES = tuple((
     ## masspings and administrative claims
     'me everyone here room all any server app dev devel develop nil none '
     'founder owner admin administrator mod modteam moderator sysop some '
+    'hostmaster postmaster login logout '
     ## fictitious users and automations
     'nobody deleted suspended default bot developer undefined null '
     'ai automod automoderator assistant privacy anonymous removed assistance '
     ## law enforcement corps and slurs because yes
     'pedo rape rapist nigger retard ncmec police cops 911 childsafety '
-    'report dmca login logout security order66 gestapo ss hitler heilhitler kgb '
+    'report dmca security order66 gestapo ss hitler heilhitler kgb '
     'pedophile lolicon giphy tenor csam cp pedobear lolita lolice thanos '
     'loli kkk pnf adl cop tranny google trustandsafety safety ice fbi nsa it '
+    'epstein jailbait hon passoid sneed troon trccn tr00n charliekirk '
     ## VVVVIP
     'potus realdonaldtrump elonmusk teddysphotos mrbeast jkrowling pewdiepie '
     'elizabethii king queen pontifex hogwarts lumos alohomora isis daesh '
@@ -93,6 +95,15 @@ def username_is_legal(username: str) -> bool:
     if username in ILLEGAL_USERNAMES:
         return False
     return True
+
+IMG_EXTENSIONS = {
+    'jpeg': 1, 'jpg': 1, 'png': 2, 'webp': 3,
+    'gif': 4, 'svg': 5, 'heic': 6
+}
+
+IMG_EXTENSIONS_REV = {
+    1: 'jpg', 2: 'png', 3: 'webp', 4: 'gif', 5: 'svg', 6: 'heic'
+}
 
 ## END constants and enums
 
@@ -478,6 +489,7 @@ class Post(Base):
     guild: Relationship[Guild] = relationship("Guild", back_populates="posts", lazy='selectin')
     comments = relationship("Comment", back_populates="parent_post")
     upvoters = relationship("User", secondary=PostUpvote, back_populates='upvoted_posts')
+    uploads: Relationship[Upload] = relationship("Upload", back_populates='post')
 
     def topic_or_user(self) -> Guild | User:
         return self.guild or self.author
@@ -529,6 +541,32 @@ class Post(Base):
     def visible_by(cls, user_id: int | None):
         return or_(Post.author_id == user_id, Post.privacy.in_((0, 1)))
 
+
+class Upload(Base):
+    __tablename__ = 'freak_upload'
+
+    id = snowflake_column()
+    
+    # see IMG_EXTENSIONS for a list of formats
+    format = Column(SmallInteger, nullable=False)
+    filename = Column(String(256), nullable = False)
+    dhash = Column(String(256), nullable = False, index=True)
+    size = Column(BigInteger, nullable=False)
+    post_id = Column(BigInteger, ForeignKey('freak_post.id', name='upload_post_id'), nullable=True)
+    created_at = Column(DateTime, server_default=func.current_timestamp())
+    
+    removed_at = Column(DateTime, nullable=True)
+    removed_by_id = Column(BigInteger, ForeignKey('freak_user.id', name='user_banner_id'), nullable=True)
+    removed_reason = Column(SmallInteger, nullable=True)
+
+    post = relationship(
+        "Post",
+        back_populates="uploads"
+    )
+
+    def filename_ext(self):
+        return f'{self.filename}.{IMG_EXTENSIONS_REV[self.format]}'
+    
 
 class Comment(Base):
     __tablename__ = 'freak_comment'
