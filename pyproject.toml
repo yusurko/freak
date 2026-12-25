@@ -20,7 +20,8 @@ dependencies = [
     "suou[sqlalchemy]>=0.14.2",
     "Pillow",
     "Pillow-Heif",
-    "APScheduler"
+    "APScheduler",
+    "boto3"
 ]
 requires-python =  ">=3.10"
 classifiers = [

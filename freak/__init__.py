@@ -23,7 +23,7 @@ from suou.configparse import ConfigOptions, ConfigValue
 from .colors import color_themes, theme_classes
 from .utils import twocolon_list
 
-__version__ = '0.6.0.a4'
+__version__ = '0.6.0.a5'
 
 APP_BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
@@ -40,6 +40,10 @@ class AppConfig(ConfigOptions):
     app_is_behind_proxy = ConfigValue(cast=bool, default=False)
     impressum = ConfigValue(cast=twocolon_list, default='')
     create_guild_threshold = ConfigValue(cast=int, default=15, prefix='freak_')
+    s3_endpoint_url = ConfigValue()
+    s3_access_key = ConfigValue()
+    s3_secret_key = ConfigValue()
+    s3_bucket_name = ConfigValue()
 
 app_config = AppConfig()
 
