@@ -23,7 +23,7 @@ from suou.configparse import ConfigOptions, ConfigValue
 from .colors import color_themes, theme_classes
 from .utils import twocolon_list
 
-__version__ = '0.6.0.a5'
+__version__ = '0.6.0.a6'
 
 APP_BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 

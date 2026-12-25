@@ -2,7 +2,10 @@
 
 ## 0.6.0
 
-- Added uploads. For each upload, a visual hash is stored for moderation purposes. Uploads are stored on an S3 bucket; not providing a valid endpoint disables uploads.
+- Added uploads. 
+    + For each upload, a visual hash is stored for moderation purposes.
+    + Uploads are stored on an S3 bucket; not providing a valid endpoint disables uploads.
+    + Uploads are compressed and converted to webp before being scanned and uploaded.
 - Age is now shown on profiles.
 - Fixed strings in guild name availability endpoint
 - Added a job scheduler. May come out handy later.
