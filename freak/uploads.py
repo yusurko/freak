@@ -29,9 +29,9 @@ def upload_fileobj(filename: str, fileobj: IO[bytes]) -> bool:
     if s3client and s3bucketname:
         try:
             s3client.upload_fileobj(
-                filename,
+                fileobj,
                 s3bucketname,
-                fileobj
+                filename
             )
         except Exception as e:
             logger.error(f"could not upload file: {e.__class__.__name__}: {e}")
