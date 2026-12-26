@@ -541,6 +541,12 @@ class Post(Base):
     def visible_by(cls, user_id: int | None):
         return or_(Post.author_id == user_id, Post.privacy.in_((0, 1)))
 
+    def comment_count(self):
+        return db.session.execute(select(func.count('*')).select_from(Comment).where(Comment.parent_post == self)).scalar()
+
+    def is_text_post(self):
+        return self.post_type == POST_TYPE_DEFAULT
+
 
 class Upload(Base):
     __tablename__ = 'freak_upload'

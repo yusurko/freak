@@ -9,6 +9,7 @@
 - Age is now shown on profiles.
 - Fixed strings in guild name availability endpoint
 - Added a job scheduler. May come out handy later.
+- REST: added `/v1/user/@<username>` and improved the SinglePost endpoint. (This is a minimal part of the changes that were planned for 0.5)
 
 ## 0.4.3
 

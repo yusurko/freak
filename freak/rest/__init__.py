@@ -1,7 +1,11 @@
+"""
+REST API. Useful for alternate clients.
 
 
-from flask import Blueprint, redirect, url_for
-from flask_login import login_required
+"""
+
+from flask import Blueprint, abort, redirect, url_for
+from flask_login import current_user, login_required
 from flask_restx import Resource
 from sqlalchemy import select
 from suou import Snowflake
@@ -20,10 +24,6 @@ class Nurupo(Resource):
 
 ## TODO coverage of REST is still partial, but it's planned
 ## to get complete sooner or later
-
-## XXX there is a bug in suou.sqlalchemy.auth_required() — apparently, /user/@me does not
-## redirect, neither is able to get user injected.
-## Auth-based REST endpoints won't be fully functional until 0.6 in most cases
 
 @rest.route('/user/@me')
 class UserInfoMe(Resource):
@@ -48,6 +48,16 @@ class UserInfo(Resource):
         )
         return dict(users={f'{Snowflake(id):l}': uj})
 
+@rest.route('/user/@<username>')
+class UserInfoName(Resource):
+    def get(self, username: str):
+        uid: User | None = db.session.execute(
+            select(User.id).select_from(User).where(User.username == username)
+        ).scalar()
+        if uid is None:
+            return dict(error='User not found'), 404
+        return dict(id = uid), 302, dict(location = url_for('rest.user_info', id = uid))
+
 
 @rest.route('/post/<b32l:id>')
 class SinglePost(Resource):
@@ -62,5 +72,12 @@ class SinglePost(Resource):
             to = p.topic_or_user().handle(),
             created_at = p.created_at.isoformat('T')
         )
+
+        if p.is_text_post():
+            pj['content'] = p.text_content
+
+        pj['comment_count'] = p.comment_count()
+        pj['votes'] = p.upvotes()
+        pj['my_vote'] = p.upvoted_by(current_user)
 
         return dict(posts={f'{Snowflake(id):l}': pj})
