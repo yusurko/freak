@@ -70,7 +70,7 @@ def _dhash(im):
     return compress_bytes([im.getpixel((a+1,b)) - im.getpixel((a,b)) for a in range(8) for b in range(8)])
 
 
-def _dhash_color(im):
+def _dhash_color(im: Image):
     '''
     Differential hash of a 9x8 image, color by color.
     '''
@@ -82,7 +82,7 @@ def _dhash_color(im):
         l.append(p1[i % 3] * 2 - p2[(i+1) % 3] - p2[(i+2) % 3])
     return compress_bytes(l)
 
-def full_hash(im, donly=False):
+def full_hash(im: Image, donly=False):
     '''
     Main hash function.
     Takes a image file, shrinks its content to a 9x8 square, then computes

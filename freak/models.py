@@ -18,7 +18,7 @@ from suou import SiqType, Snowflake, Wanted, deprecated, not_implemented
 from suou.sqlalchemy import create_session, declarative_base, id_column, parent_children, snowflake_column
 from werkzeug.security import check_password_hash
 
-from freak import app_config
+from . import app_config
 from .utils import age_and_days, get_remote_addr, timed_cache
 
 
@@ -489,7 +489,7 @@ class Post(Base):
     guild: Relationship[Guild] = relationship("Guild", back_populates="posts", lazy='selectin')
     comments = relationship("Comment", back_populates="parent_post")
     upvoters = relationship("User", secondary=PostUpvote, back_populates='upvoted_posts')
-    uploads: Relationship[Upload] = relationship("Upload", back_populates='post')
+    uploads: Relationship[list[Upload]] = relationship("Upload", back_populates='post')
 
     def topic_or_user(self) -> Guild | User:
         return self.guild or self.author
@@ -573,6 +573,12 @@ class Upload(Base):
 
     def filename_ext(self):
         return f'{self.filename}.{IMG_EXTENSIONS_REV[self.format]}'
+
+    def full_src(self):
+        ## XXX import is HERE due to unsolved CIRCULAR IMPORTS
+        from .uploads import create_upload_url
+
+        return create_upload_url(self.filename_ext())
     
 
 class Comment(Base):

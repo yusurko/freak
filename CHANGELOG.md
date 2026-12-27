@@ -6,10 +6,12 @@
     + For each upload, a visual hash is stored for moderation purposes.
     + Uploads are stored on an S3 bucket; not providing a valid endpoint disables uploads.
     + Uploads are compressed and converted to webp before being scanned and uploaded.
+    + Uploads are served right from the bucket, with Signed URLs.
 - Age is now shown on profiles.
 - Fixed strings in guild name availability endpoint
 - Added a job scheduler. May come out handy later.
 - REST: added `/v1/user/@<username>` and improved the SinglePost endpoint. (This is a minimal part of the changes that were planned for 0.5)
+- Allow `APP_IS_BEHIND_PROXY` to specify how many proxy layers to look behind
 
 ## 0.4.3
 

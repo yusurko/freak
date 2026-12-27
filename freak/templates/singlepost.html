@@ -51,6 +51,12 @@
 		{% endif %}
 		<div class="message-content">
 		  {{ p.text_content | to_markdown }}
+
+		  {% if p.uploads %}
+		  	{% for upload in p.uploads %}
+			  <img src="{{ upload.full_src() }}" />
+			{% endfor %}
+		  {% endif %}
 		</div>
 	  </div>
 	  <div class="message-stats">

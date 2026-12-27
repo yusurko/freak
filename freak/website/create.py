@@ -1,10 +1,13 @@
 
 
+from io import BytesIO
 import sys
 import datetime
 from flask import Blueprint, abort, redirect, flash, render_template, request, url_for
 from flask_login import current_user, login_required
 from sqlalchemy import insert, select
+
+from freak.uploads import new_upload
 from ..models import User, db, Guild, Post
 
 current_user: User
@@ -44,6 +47,13 @@ def create():
                 return create_savepoint('', title, text, privacy)
         else:
             guild = None
+
+        upload = request.files.get('upload')
+        if upload:
+            print('found upload')
+            fileobj = BytesIO()
+            upload.save(fileobj)
+
         try:
             new_post: Post = db.session.execute(insert(Post).values(
                 author_id = user.id,
@@ -53,6 +63,16 @@ def create():
                 title = title,
                 text_content = text
             ).returning(Post.id)).fetchone()
+
+            if fileobj:
+                upload_p = new_upload(
+                    fileobj = fileobj,
+                    author = user,
+                    post = new_post
+                )
+
+                if not upload_p:
+                    flash('Your upload has been blocked.')
 
             db.session.commit()
             flash(f'Published on {guild.handle() if guild else user.handle()}')

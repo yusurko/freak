@@ -37,5 +37,5 @@ def top_guilds_query():
     return qr
 
 def new_comments(p: Post):
-    return select(Comment).where(Comment.parent_post_id == p.id, Comment.parent_comment_id == None,
+    return select(Comment).join(Post, Comment.parent_post_id == Post.id).where(Post.id == p.id, Comment.parent_comment_id == None,
         Comment.not_removed(), User.has_not_blocked(Comment.author_id, cuser_id())).order_by(Comment.created_at.desc())

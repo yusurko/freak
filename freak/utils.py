@@ -16,7 +16,12 @@ def age_and_days(date: datetime.datetime, now: datetime.datetime | None = None) 
 
 def get_remote_addr():
     if request.remote_addr in ('127.0.0.1', '::1') and os.getenv('APP_IS_BEHIND_PROXY'):
-        return request.headers.getlist('X-Forwarded-For')[0]
+        try:
+            proxy_levels = int(os.getenv('APP_IS_BEHIND_PROXY'))
+        except Exception:
+            proxy_levels = 1
+        if proxy_levels > 0:
+            return request.headers.getlist('X-Forwarded-For')[proxy_levels - 1]
     return request.remote_addr
 
 def timed_cache(ttl: int, maxsize: int = 128, typed: bool = False):

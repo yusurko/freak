@@ -23,7 +23,7 @@ from suou.configparse import ConfigOptions, ConfigValue
 from .colors import color_themes, theme_classes
 from .utils import twocolon_list
 
-__version__ = '0.6.0.a8'
+__version__ = '0.6.0.a9'
 
 APP_BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
@@ -85,6 +85,7 @@ from . import filters
 
 
 PRIVATE_ASSETS = os.getenv('PRIVATE_ASSETS', '').split()
+uploads_enabled = bool(app_config.s3_endpoint_url and app_config.s3_access_key and app_config.s3_secret_key and app_config.s3_bucket_name)
 
 @app.context_processor
 def _inject_variables():
@@ -100,7 +101,8 @@ def _inject_variables():
         'user_count': User.active_count(),
         'colors': color_themes,
         'theme_classes': theme_classes,
-        'impressum': '\n'.join(app_config.impressum).replace('_', ' ')
+        'impressum': '\n'.join(app_config.impressum).replace('_', ' '),
+        'uploads_enabled': uploads_enabled
     }
 
 @login_manager.user_loader

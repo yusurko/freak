@@ -22,7 +22,12 @@
       <div>
         <textarea name="text" placeholder="What's happening ~" class="create_text fullwidth">{{ sv_content }}</textarea>
       </div>
-      {#<dd id="fileInputContainer"><a href="javascript:attachFileInput();">Add a file...</a>#}
+      {% if uploads_enabled %}
+      <div id="fileInputContainer">
+        <p>Add a file (optional):</p>
+        <input type="file" name="upload" accept="image/webp,image/jpeg,image/png,image/gif"/>
+      </div>
+      {% endif %}
       <div>{{ privacy_select(sv_privacy) }}</div>
       <div><button type="submit" class="primary">Create</button></div>
     </div>
