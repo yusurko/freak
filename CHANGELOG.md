@@ -11,7 +11,7 @@
 - Fixed strings in guild name availability endpoint
 - Added a job scheduler. May come out handy later.
 - REST: added `/v1/user/@<username>` and improved the SinglePost endpoint. (This is a minimal part of the changes that were planned for 0.5)
-- Allow `APP_IS_BEHIND_PROXY` to specify how many proxy layers to look behind
+- Allow `APP_IS_BEHIND_PROXY` to specify how many proxy layers to look behind (0 disables it)
 
 ## 0.4.3
 
