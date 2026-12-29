@@ -79,7 +79,7 @@ def new_upload(fileobj: IO[bytes], author: User, post: Post | None):
 
     file_hash = full_hash(Image.open(compressed_fileobj))
     file_size = compressed_fileobj.tell()
-    fileobj.seek(0)
+    compressed_fileobj.seek(0)
 
     ex_up = db.session.execute(select(Upload).where(Upload.dhash == str(file_hash))).scalar()
 
