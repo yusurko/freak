@@ -6,7 +6,7 @@ get over it and move on: the recommended way to upgrade is via
 python3 -m freak -U
 
 Revision ID: 29a8d663c7ce
-Revises: 
+Revises: 7122c8715ff9
 Create Date: 2025-06-17 21:55:16.145111
 
 """

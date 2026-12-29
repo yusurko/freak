@@ -114,7 +114,7 @@ def new_upload(fileobj: IO[bytes], author: User, post: Post | None):
             raise
 
 
-def create_upload_url(filename: str, expiry: int = 3600) -> str | False:
+def create_upload_url(filename: str, expiry: int = 3600) -> str | bool:
     if s3client and s3bucketname:
         url= s3client.generate_presigned_url(
             'get_object', Params = dict(

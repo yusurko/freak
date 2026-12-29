@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Typing fixes
+- Migrations fixes
+
 ## 0.6.0
 
 - Added uploads. 
